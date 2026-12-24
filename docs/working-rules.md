@@ -13,6 +13,8 @@ These rules say how a change gets into `shodes`. They apply to everyone who chan
 | Merge | Bringing the changes of one branch into another |
 | Worktree | An extra folder for the same project, with its own branch checked out |
 
+In this document, the **core folder** is the folder above `docs/`, which holds `composer.json`. Run the commands in the core folder, unless the text names another folder.
+
 ## The steps of one task
 
 1. **Agree on the task.** Write down what is to be built, what is left out, and when it counts as done. If something is unclear, ask the user before you start.
@@ -33,7 +35,7 @@ If the work shows that the agreed task is wrong, tell the user and agree on the 
 - Give each branch its own worktree. The main folder then stays on a version that runs.
 - Each commit message says in a few words what changed, for example `Add the contact page`.
 
-To create the branch and its folder, run this in the main project folder:
+To create the branch and its folder, run this in the folder that contains `.git` (the hidden folder in which Git stores the history). For now, this is the folder above `core/`. Once `core/` is its own repository, it is `core/` itself. Do not run it inside `core/` before that, because the new folder would then be created inside `shodes`.
 
 ```bash
 git worktree add ../shodes-ticket-00022 -b ticket-00022 main
@@ -41,7 +43,7 @@ git worktree add ../shodes-ticket-00022 -b ticket-00022 main
 
 If a tool has already created the branch and the folder for you, work there and do not create new ones.
 
-A new folder does not contain the installed packages or your local settings file `.env`. [Install the project](../README.md#install) in that folder before you start it or run the check.
+A new folder does not contain the installed packages or your local settings file `.env`. [Install the project](../README.md#install) before you start it or run the check. Do this in the `core/` folder of the new worktree, and run `composer check` there too. Once `core/` is its own repository, the new worktree folder is itself the core folder.
 
 To see everything a branch changes compared with `main`:
 

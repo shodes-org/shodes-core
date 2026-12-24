@@ -4,6 +4,8 @@
 
 `shodes` is an empty web project that is ready to build on. So far it has one page, the start page, with the `shodes` logo.
 
+This folder is the core of `shodes`: the basic part that modules are planned to add features to. It works on its own and needs no file from outside. Run all commands in these documents in this folder, unless a document names another one.
+
 It uses Laravel (PHP, on the server) and Vue (pages in the browser), linked by Inertia. The pages are styled with Tailwind.
 
 ## The future of shodes
@@ -85,7 +87,7 @@ PHP also needs some extensions (add-ons). `composer install` names any that are 
 
 ## Install
 
-A terminal is the window in which you type commands. Open one in the project folder and run these steps in this order.
+A terminal is the window in which you type commands. Open one in this folder (the one that holds this `README.md`) and run these steps in this order.
 
 1. Install the PHP packages:
 

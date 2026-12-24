@@ -16,7 +16,9 @@ These rules say how code is written in `shodes`. They apply to people and to AI 
 
 ## The one check command
 
-Run this before you hand over any change:
+The commands and folder paths in this document start at the core folder. That is the folder above `docs/`, which holds `composer.json`.
+
+Run this before you hand over any change, in the core folder:
 
 ```bash
 composer check

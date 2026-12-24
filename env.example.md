@@ -26,7 +26,7 @@ QUEUE_CONNECTION=sync
 VITE_APP_NAME="${APP_NAME}"
 ```
 
-- `APP_KEY` stays empty here. The command `php artisan key:generate` writes the key into `.env`.
+- `APP_KEY` stays empty here. The command `php artisan key:generate` writes the key into `.env`. Run it in the core folder, which holds this file.
 - `DB_PASSWORD` is empty here. If your MySQL server needs a password, enter it only in `.env`.
 - `APP_DEBUG=true` shows details of errors. On a server that others can reach, it must be `false`.
 
