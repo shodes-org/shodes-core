@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@source '../../storage/framework/views/*.php';
+
+/* Rubik, stored in the project (SIL Open Font License, see ../fonts/rubik/LICENSE). */
+@font-face {
+    font-family: 'Rubik Variable';
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url('../fonts/rubik/rubik-latin-ext-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Rubik Variable';
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url('../fonts/rubik/rubik-latin-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Design values. This file is the only place for them.
+ * Only the colours, text sizes and corner radii listed here exist as utilities:
+ * the Tailwind defaults (such as text-lg or bg-gray-100) are switched off.
+ */
+@theme {
+    --color-*: initial;
+    --text-*: initial;
+    --radius-*: initial;
+
+    --font-sans:
+        'Rubik Variable', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* Spacing: one step of 4px. Use only 1, 2, 3, 4, 6, 8, 12, 16 and 24. */
+    --spacing: 0.25rem;
+
+    /* Six text sizes, each with its line height. */
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1rem;
+    --text-small: 0.875rem;
+    --text-small--line-height: 1.25rem;
+    --text-body: 1rem;
+    --text-body--line-height: 1.5rem;
+    --text-subtitle: 1.125rem;
+    --text-subtitle--line-height: 1.75rem;
+    --text-title: 1.5rem;
+    --text-title--line-height: 2rem;
+    --text-display: clamp(1.75rem, 1.25rem + 2.5vw, 2.75rem);
+    --text-display--line-height: 1.1;
+
+    /* Motion: duration-fast, duration-base, duration-slow and ease-standard. */
+    --transition-duration-fast: 120ms;
+    --transition-duration-base: 180ms;
+    --transition-duration-slow: 240ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --default-transition-duration: 120ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Corner radii, all derived from --radius. */
+@theme inline {
+    --radius-sm: calc(var(--radius) - 0.25rem);
+    --radius-md: calc(var(--radius) - 0.125rem);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 0.25rem);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
+
+/*
+ * Colours (light only). The logo colours are teal #788f8c (3.43:1 on white) and
+ * coral #ee644c (3.19:1 on white): both are too light for text, so text, links
+ * and buttons use darker shades of them.
+ * Each comment gives the WCAG 2.2 contrast, rounded down. Measure again after
+ * any change: text needs 4.5:1, field borders and the focus ring need 3:1.
+ */
+:root {
+    color-scheme: light;
+    --radius: 0.5rem;
+
+    --background: #fafbfb; /* page surface; its text pair is --foreground */
+    --foreground: #1c2625; /* 14.96:1 on background, 14.02:1 on muted */
+
+    --card: #ffffff; /* raised surface; the edge comes from a border */
+    --card-foreground: #1c2625; /* 15.51:1 on card */
+
+    /* Darker logo teal: main action and links. */
+    --primary: #4a605d; /* as text: 6.48:1 on background, 6.72:1 on card, 6.08:1 on muted */
+    --primary-foreground: #ffffff; /* 6.72:1 on primary */
+
+    --secondary: #e8eeed; /* quiet button surface, never text */
+    --secondary-foreground: #263533; /* 10.90:1 on secondary */
+
+    --muted: #f1f4f4; /* quiet surface, never text */
+    --muted-foreground: #54615f; /* 5.83:1 on muted, 6.22:1 on background, 6.45:1 on card */
+
+    /* Light and dark logo coral: hover and selected surface with its text. */
+    --accent: #fdedea; /* surface only */
+    --accent-foreground: #a3341f; /* 6.02:1 on accent */
+
+    --destructive: #b3142f; /* as text: 6.62:1 on background, 6.86:1 on card, 6.20:1 on muted */
+    --destructive-foreground: #ffffff; /* 6.86:1 on destructive */
+
+    /* Decorative dividers only (1.32:1 on background). A control edge uses --input. */
+    --border: #d5dedd;
+    /* Field border, the logo teal: 3.31:1 on background, 3.43:1 on card, 3.10:1 on muted */
+    --input: #788f8c;
+    /* Focus ring: 6.48:1 on background, 6.72:1 on card, 5.72:1 on secondary, 5.91:1 on accent */
+    --ring: #4a605d;
+}
+
+@layer base {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+        border-color: var(--border);
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+    }
+
+    /* Focus ring: 2px solid, 2px away from the element, for keyboard focus. */
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

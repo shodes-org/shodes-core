@@ -1,0 +1,14 @@
+# Prettier only formats `resources/` and the JavaScript and TypeScript settings files.
+/*
+!/resources/
+!/*.config.js
+!/*.config.ts
+!/tsconfig*.json
+
+# Never formatted, wherever they are.
+.devhub
+TODO.md
+*.md
+public
+vendor
+*.svg
