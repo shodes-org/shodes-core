@@ -2,6 +2,61 @@
 
 These rules are for AI tools that work on `shodes`, such as coding assistants.
 
+## How this project works
+
+`shodes` is planned as a platform for online shops. This folder, `core/`, holds its **core**: the basic part that every shop needs. The core has no shop features of its own.
+
+Shop features are to come as **modules**, which are add-ons. Each module will get its own repository (its own project in Git). Later, a separate project will connect the core and the modules. **How the modules will be connected technically is not decided yet.** Do not invent a way, and do not build one unless the task asks for it.
+
+### What is built
+
+- A Laravel and Vue project with one page, the start page
+- Its tests
+- The check command `composer check`
+
+### What is only planned
+
+None of this exists yet:
+
+- the shop features
+- the modules
+- the repositories of the modules
+- the project that connects the core and the modules
+- the separate repository for the core
+
+The section [The future of shodes](README.md#the-future-of-shodes) in the README describes the plan. Do not treat anything in it as existing.
+
+### Where to work
+
+Work in `core/`, the folder that holds this file. Do not create modules, module folders or the connecting project unless the task asks for it.
+
+### Where to run commands
+
+| Command | Folder to run it in |
+| --- | --- |
+| `composer check` | `core/` |
+| All install and start commands, such as `composer install`, `npm ci` and `composer dev` | `core/` |
+| `git worktree add` | The folder that contains `.git` |
+
+### Documents that exist twice
+
+While `core/` is inside `shodes`, these eight documents exist twice: at the top of `shodes` and in `core/`.
+
+- `AGENTS.md`
+- `CLAUDE.md`
+- `README.md`
+- `env.example.md`
+- `TODO.md`
+- `docs/coding-rules.md`
+- `docs/design-rules.md`
+- `docs/working-rules.md`
+
+**A change to one of these documents must be made in both versions, in the same task.**
+
+- Only links, paths, commands and the explanation of the folders may differ between the two versions.
+- For work inside `core/`, the version in `core/` counts. An AI session started there may load both versions.
+- This rule ends when `core/` becomes its own repository.
+
 ## Read first
 
 Read these files before you change anything:
