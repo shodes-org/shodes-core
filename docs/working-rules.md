@@ -35,7 +35,7 @@ If the work shows that the agreed task is wrong, tell the user and agree on the 
 - Give each branch its own worktree. The main folder then stays on a version that runs.
 - Each commit message says in a few words what changed, for example `Add the contact page`.
 
-To create the branch and its folder, run this in the folder that contains `.git` (the hidden folder in which Git stores the history). For now, this is the folder above `core/`. Once `core/` is its own repository, it is `core/` itself. Do not run it inside `core/` before that, because the new folder would then be created inside `shodes`.
+To create the branch and its folder, run this in the folder that contains `.git` (the hidden folder in which Git stores the history). For the core, this is `shodes-core/`, which is its own repository. If `shodes-core/` lies inside `shodes`, the new folder is created inside `shodes` too. Git ignores it there, because its name starts with `shodes`.
 
 ```bash
 git worktree add ../shodes-ticket-00022 -b ticket-00022 main
@@ -43,7 +43,7 @@ git worktree add ../shodes-ticket-00022 -b ticket-00022 main
 
 If a tool has already created the branch and the folder for you, work there and do not create new ones.
 
-A new folder does not contain the installed packages or your local settings file `.env`. [Install the project](../README.md#install) before you start it or run the check. Do this in the `core/` folder of the new worktree, and run `composer check` there too. Once `core/` is its own repository, the new worktree folder is itself the core folder.
+A new folder does not contain the installed packages or your local settings file `.env`. [Install the project](../README.md#install) before you start it or run the check. The new worktree folder is itself the core folder, so do this there, and run `composer check` there too.
 
 To see everything a branch changes compared with `main`:
 
