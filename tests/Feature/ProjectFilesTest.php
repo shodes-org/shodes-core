@@ -81,8 +81,46 @@ it('has every file that is linked in a document', function (string $document) {
         $path = base_path(dirname($document).'/'.explode('#', $target)[0]);
 
         expect(file_exists($path))->toBeTrue("$document links to $target, which does not exist");
+
+        // A link that leaves this folder would break once the core is its own repository.
+        expect(str_starts_with((string) realpath($path), realpath(base_path()).DIRECTORY_SEPARATOR))
+            ->toBeTrue("$document links to $target, which is outside the project");
     }
-})->with(['README.md', 'AGENTS.md', 'env.example.md']);
+})->with([
+    'README.md',
+    'AGENTS.md',
+    'env.example.md',
+    'docs/coding-rules.md',
+    'docs/design-rules.md',
+    'docs/working-rules.md',
+]);
+
+it('tells AI tools how the project works and to change both versions of a document', function () {
+    $rules = (string) file_get_contents(base_path('AGENTS.md'));
+
+    // The section runs from its heading to the next heading of the same level.
+    expect(preg_match('/^## How this project works$(.*?)(?=^## |\z)/ms', $rules, $section))->toBe(1);
+
+    expect($section[1])
+        ->toContain('### What is built')
+        ->toContain('### What is only planned')
+        ->toContain('### Documents that exist twice')
+        ->toContain('**A change to one of these documents must be made in both versions, in the same task.**');
+
+    // The rule has to name every document that exists twice.
+    foreach ([
+        'AGENTS.md',
+        'CLAUDE.md',
+        'README.md',
+        'env.example.md',
+        'TODO.md',
+        'docs/coding-rules.md',
+        'docs/design-rules.md',
+        'docs/working-rules.md',
+    ] as $document) {
+        expect($section[1])->toContain("- `$document`");
+    }
+});
 
 it('writes the name shodes in lowercase', function () {
     // `.env.example` is left out: some work environments block access to it.
